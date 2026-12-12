@@ -228,16 +228,21 @@
     window.scrollTo(0, savedScrollY);
   }
 
+  let toastHideTimer = null;
+
   function showToast(message) {
+    clearTimeout(toastHideTimer);
+    dom.toastContainer.innerHTML = "";
     const el = document.createElement("div");
     el.className = "toast";
-    el.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>${escapeHtml(message)}</span>`;
+    el.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>${escapeHtml(message)}</span>`;
     dom.toastContainer.appendChild(el);
-    setTimeout(() => {
-      el.style.opacity = "0";
-      el.style.transition = "opacity 0.18s ease";
-      setTimeout(() => el.remove(), 190);
-    }, 2200);
+    toastHideTimer = setTimeout(() => {
+      el.classList.add("toast-exit");
+      setTimeout(() => {
+        if (el.parentNode) el.remove();
+      }, 190);
+    }, 1700);
   }
 
   function hexToRgba(hex, alpha) {
