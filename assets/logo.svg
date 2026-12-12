@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 52" fill="none">
+  <defs>
+    <linearGradient id="logoBadgeGrad" x1="2" y1="2" x2="46" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="55%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+    <linearGradient id="logoTextGrad" x1="112" y1="10" x2="195" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+  </defs>
+  <!-- Unified Download + Tap Ripple Emblem -->
+  <rect x="2" y="4" width="44" height="44" rx="13" fill="url(#logoBadgeGrad)"/>
+  <circle cx="24" cy="27" r="13" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2"/>
+  <path d="M24 14V29.5M24 29.5L17.5 23M24 29.5L30.5 23" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 36.2C18 37.8 30 37.8 33 36.2" stroke="#FFFFFF" stroke-width="3.1" stroke-linecap="round"/>
+  <!-- Integrated OneTap Wordmark -->
+  <text x="58" y="31" font-family="'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-size="24" font-weight="800" letter-spacing="-0.6" fill="#0F172A">One<tspan fill="url(#logoTextGrad)">Tap</tspan></text>
+  <!-- Calm Download Underline Accent -->
+  <rect x="59" y="38" width="24" height="3" rx="1.5" fill="url(#logoBadgeGrad)" opacity="0.85"/>
+  <text x="89" y="42.5" font-family="'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-size="9.2" font-weight="700" letter-spacing="1.4" fill="#64748B">PC MANAGER</text>
+</svg>

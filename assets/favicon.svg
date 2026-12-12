@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="otGrad" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="55%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+    <linearGradient id="otShine" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#otGrad)"/>
+  <rect width="64" height="64" rx="18" fill="url(#otShine)"/>
+  <!-- Calm OneTap ripple ring -->
+  <circle cx="32" cy="34" r="18" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2.5"/>
+  <!-- Integrated Download Arrow -->
+  <path d="M32 15V37M32 37L22.5 27.5M32 37L41.5 27.5" stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sleek Download Tray -->
+  <path d="M19 45.5C23 47.5 41 47.5 45 45.5" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round"/>
+</svg>

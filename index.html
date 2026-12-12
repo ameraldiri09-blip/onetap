@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OneTap | مُثبّت ومدير تطبيقات الكمبيوتر بضغطة زر</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Google Fonts: Cairo (Arabic) + Plus Jakarta Sans (Latin) + JetBrains Mono (Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- Unified Calm OneTap Logo (Download Emblem + OneTap Wordmark Merged) -->
+      <a href="#" class="brand-link" aria-label="OneTap">
+        <svg class="brand-svg" viewBox="0 0 216 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hdrBadgeGrad" x1="2" y1="2" x2="46" y2="48" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4F46E5" />
+              <stop offset="55%" stop-color="#0EA5E9" />
+              <stop offset="100%" stop-color="#14B8A6" />
+            </linearGradient>
+            <linearGradient id="hdrTextGrad" x1="110" y1="10" x2="195" y2="42" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4F46E5" />
+              <stop offset="100%" stop-color="#0EA5E9" />
+            </linearGradient>
+          </defs>
+          <rect x="2" y="4" width="44" height="44" rx="13" fill="url(#hdrBadgeGrad)" />
+          <circle cx="24" cy="27" r="13" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2" />
+          <path d="M24 14V29.5M24 29.5L17.5 23M24 29.5L30.5 23" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M15 36.2C18 37.8 30 37.8 33 36.2" stroke="#FFFFFF" stroke-width="3.1" stroke-linecap="round" />
+          <text x="58" y="31" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="24" font-weight="800" letter-spacing="-0.6" class="logo-word-one">One<tspan fill="url(#hdrTextGrad)">Tap</tspan></text>
+          <rect x="59" y="38" width="24" height="3" rx="1.5" fill="url(#hdrBadgeGrad)" opacity="0.88" />
+          <text x="89" y="42.5" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9.2" font-weight="700" letter-spacing="1.4" class="logo-subtext">PC MANAGER</text>
+        </svg>
+      </a>
+
+      <!-- Desktop Controls (Visible on PC / Laptop) -->
+      <div class="header-controls-desktop">
+        <button type="button" id="desktopGuideBtn" class="nav-guide-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          <span data-i18n="howToNavBtn">طريقة التحميل</span>
+        </button>
+
+        <div class="lang-switcher">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <select id="langSelect" class="lang-select" aria-label="Language">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="tr">Türkçe</option>
+            <option value="es">Español</option>
+          </select>
+        </div>
+
+        <button type="button" id="rgbBtn" class="icon-btn rgb-btn" aria-label="RGB Mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+        </button>
+
+        <button type="button" id="themeBtn" class="icon-btn" aria-label="Toggle Theme"></button>
+      </div>
+
+      <!-- Mobile Sidebar Menu Button (Visible on Phones & Small Tablets) -->
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Sidebar Drawer (Opens from Right in Arabic RTL, from Left in EN/FR/TR/ES LTR) -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="brand-link">
+        <svg class="brand-svg" viewBox="0 0 216 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="drwBadgeGrad" x1="2" y1="2" x2="46" y2="48" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4F46E5" />
+              <stop offset="55%" stop-color="#0EA5E9" />
+              <stop offset="100%" stop-color="#14B8A6" />
+            </linearGradient>
+            <linearGradient id="drwTextGrad" x1="110" y1="10" x2="195" y2="42" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4F46E5" />
+              <stop offset="100%" stop-color="#0EA5E9" />
+            </linearGradient>
+          </defs>
+          <rect x="2" y="4" width="44" height="44" rx="13" fill="url(#drwBadgeGrad)" />
+          <circle cx="24" cy="27" r="13" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2" />
+          <path d="M24 14V29.5M24 29.5L17.5 23M24 29.5L30.5 23" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M15 36.2C18 37.8 30 37.8 33 36.2" stroke="#FFFFFF" stroke-width="3.1" stroke-linecap="round" />
+          <text x="58" y="31" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="24" font-weight="800" letter-spacing="-0.6" class="logo-word-one">One<tspan fill="url(#drwTextGrad)">Tap</tspan></text>
+          <rect x="59" y="38" width="24" height="3" rx="1.5" fill="url(#drwBadgeGrad)" opacity="0.88" />
+          <text x="89" y="42.5" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9.2" font-weight="700" letter-spacing="1.4" class="logo-subtext">PC MANAGER</text>
+        </svg>
+      </div>
+      <button type="button" id="drawerCloseBtn" class="icon-btn" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Illustrated How to Download Guide -->
+      <div class="drawer-section">
+        <span class="drawer-section-label" data-i18n="drawerSectionGuide">الدليل المصوّر</span>
+        <button type="button" id="drawerGuideBtn" class="drawer-guide-card">
+          <div class="drawer-guide-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+          </div>
+          <div class="drawer-guide-text">
+            <div class="drawer-guide-title" data-i18n="howToNavBtn">طريقة التحميل</div>
+            <div class="drawer-guide-sub" data-i18n="howToNavSub">شرح التشغيل بالصور خطوة بخطوة</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- 5 Languages -->
+      <div class="drawer-section">
+        <span class="drawer-section-label" data-i18n="drawerSectionLang">اللغة</span>
+        <div id="drawerLangGrid" class="drawer-lang-grid">
+          <button type="button" class="drawer-lang-btn active" data-lang="ar">العربية</button>
+          <button type="button" class="drawer-lang-btn" data-lang="en">English</button>
+          <button type="button" class="drawer-lang-btn" data-lang="fr">Français</button>
+          <button type="button" class="drawer-lang-btn" data-lang="tr">Türkçe</button>
+          <button type="button" class="drawer-lang-btn" data-lang="es">Español</button>
+        </div>
+      </div>
+
+      <!-- Appearance: Light/Dark Mode & RGB Effect -->
+      <div class="drawer-section">
+        <span class="drawer-section-label" data-i18n="drawerSectionAppearance">المظهر والتخصيص</span>
+
+        <button type="button" id="drawerThemeToggle" class="drawer-toggle-row">
+          <div class="drawer-toggle-info">
+            <div class="drawer-toggle-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </div>
+            <div>
+              <div class="drawer-toggle-title" data-i18n="themeLabel">المظهر (نهاري / ليلي)</div>
+              <div id="drawerThemeState" class="drawer-toggle-state">الوضع النهاري</div>
+            </div>
+          </div>
+          <span id="drawerThemeSwitch" class="switch-pill"></span>
+        </button>
+
+        <button type="button" id="drawerRgbToggle" class="drawer-toggle-row">
+          <div class="drawer-toggle-info">
+            <div class="drawer-toggle-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </div>
+            <div>
+              <div class="drawer-toggle-title" data-i18n="rgbLabel">تأثير ألوان RGB</div>
+              <div id="drawerRgbState" class="drawer-toggle-state">متوقف</div>
+            </div>
+          </div>
+          <span id="drawerRgbSwitch" class="switch-pill"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="drawer-footer" data-i18n="footerCredit">إعداد المهندس عامر الديري</div>
+  </aside>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        <span data-i18n="heroBadge">أكثر من 100 تطبيق أساسي لويندوز</span>
+      </div>
+      <h1 class="hero-title" data-i18n="heroTitle">ثبّت، حدّث، وأزل برامج كمبيوترك بضغطة زر واحدة</h1>
+      <p class="hero-subtitle" data-i18n="heroSubtitle">
+        اختر البرامج التي تحتاجها فقط، واحصل فوراً على أمر PowerShell مباشر بسطر واحد لتثبيتها أو تحديثها أو إزالتها دون المساس بباقي برامج جهازك.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <span class="stat-num" id="statTotalApps">109</span>
+          <span class="stat-label" data-i18n="statApps">تطبيق جاهز</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num" id="statSelectedApps">0</span>
+          <span class="stat-label" data-i18n="statSelected">تطبيق محدد</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num">5</span>
+          <span class="stat-label" data-i18n="statLangs">لغات مدعومة</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search, Presets & Category Filter Toolbar -->
+    <section class="toolbar-card">
+      <div class="toolbar-top">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input type="text" id="searchInput" class="search-input" autocomplete="off" />
+          <button type="button" id="searchClear" class="search-clear" aria-label="Clear">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div class="toolbar-actions">
+          <button type="button" id="btnPopularOnly" class="tool-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span data-i18n="popularOnly">الأشهر فقط</span>
+          </button>
+          <button type="button" id="btnSelectVisible" class="tool-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span data-i18n="selectVisible">تحديد الظاهر</span>
+          </button>
+          <button type="button" id="btnClearSelection" class="tool-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <span data-i18n="clearSelection">إلغاء التحديد</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="presetsContainer" class="presets-row"></div>
+      <div id="categoriesContainer" class="categories-scroll"></div>
+    </section>
+
+    <!-- Applications Grid -->
+    <section id="appsGrid" class="apps-grid" aria-live="polite"></section>
+
+    <!-- Empty Search State -->
+    <section id="emptyState" class="empty-state">
+      <div class="empty-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+      <h3 data-i18n="noResultsTitle">لم يتم العثور على تطبيقات مطابقة</h3>
+      <p data-i18n="noResultsSub">جرّب البحث باسم آخر أو اختر تصنيفاً مختلفاً.</p>
+      <button type="button" id="btnResetFilters" class="btn-primary-solid" data-i18n="resetFilters">إعادة ضبط البحث</button>
+    </section>
+
+    <!-- Localized Footer -->
+    <footer class="site-footer">
+      <div class="footer-credit-badge">
+        <span class="footer-credit-dot"></span>
+        <span data-i18n="footerCredit">إعداد المهندس عامر الديري</span>
+      </div>
+      <p class="footer-sub" data-i18n="footerSub">أداة مجانية لإدارة برامج ويندوز عبر PowerShell &amp; Winget</p>
+    </footer>
+  </main>
+
+  <!-- Sticky Bottom Action Dock -->
+  <div class="action-dock-wrapper">
+    <div class="action-dock">
+      <div class="dock-status">
+        <div id="dockCountBadge" class="dock-count-badge zero">0</div>
+        <div class="dock-status-text">
+          <div id="dockTitle" class="dock-text-main">لم تحدد أي تطبيق بعد</div>
+          <div id="dockSub" class="dock-text-sub">اضغط على أي تطبيق بالأعلى لإنشاء أمر PowerShell المباشر</div>
+        </div>
+      </div>
+
+      <div class="dock-buttons">
+        <button type="button" id="btnInstall" class="action-btn action-btn-install" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span id="btnInstallLabel">تنزيل المحدد</span>
+        </button>
+
+        <button type="button" id="btnUpdate" class="action-btn action-btn-update" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10" />
+            <polyline points="1 20 1 14 7 14" />
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+          </svg>
+          <span id="btnUpdateLabel">تحديث المحدد</span>
+        </button>
+
+        <button type="button" id="btnUninstall" class="action-btn action-btn-uninstall" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+            <path d="M10 11v6" />
+            <path d="M14 11v6" />
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+          </svg>
+          <span id="btnUninstallLabel">إزالة المحدد</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Direct One-Line PowerShell Command Modal -->
+  <div id="scriptModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div id="modalActionIcon" class="modal-action-icon install"></div>
+          <h2 id="modalTitle" class="modal-title">PowerShell Command</h2>
+        </div>
+        <button type="button" id="modalCloseBtn" class="icon-btn" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div id="modalNote" class="modal-note install"></div>
+
+        <div class="modal-controls-bar">
+          <span class="oneline-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            <span data-i18n="oneLineBadge">أمر PowerShell مباشر (سطر واحد)</span>
+          </span>
+
+          <label class="silent-toggle">
+            <input type="checkbox" id="silentCheckbox" checked />
+            <span data-i18n="optSilent">تنفيذ صامت (--silent)</span>
+          </label>
+        </div>
+
+        <div class="code-wrapper">
+          <div class="code-topbar">
+            <div class="code-dots">
+              <span class="code-dot r"></span>
+              <span class="code-dot y"></span>
+              <span class="code-dot g"></span>
+            </div>
+            <span class="code-filename">PowerShell (One-Line)</span>
+          </div>
+          <pre id="codeOutput" class="code-pre"></pre>
+        </div>
+
+        <div class="selected-chips-box">
+          <div class="selected-chips-title" data-i18n="selectedAppsListTitle">التطبيقات المشمولة في الأمر:</div>
+          <div id="selectedChipsList" class="selected-chips-list"></div>
+        </div>
+
+        <div class="how-to-box">
+          <div class="how-to-title" data-i18n="howToTitle">طريقة التشغيل في 3 خطوات سريعة:</div>
+          <ol class="how-to-steps">
+            <li data-i18n="step1">اضغط على زر «نسخ الأمر» بالأسفل.</li>
+            <li data-i18n="step2">افتح قائمة ابدأ وابحث عن PowerShell وشغّله كمسؤول (Run as Administrator).</li>
+            <li data-i18n="step3">الصق الأمر (Ctrl + V) واضغط Enter — وسيبدأ التنفيذ تلقائياً!</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="btnModalOpenGuide" class="btn-secondary-outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span data-i18n="btnOpenGuideFromModal">شرح بالصور</span>
+        </button>
+        <button type="button" id="btnCopyScript" class="btn-primary-solid">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span id="btnCopyLabel" data-i18n="btnCopy">نسخ الأمر</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Illustrated "How to Download" Guide Modal -->
+  <div id="guideModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+    <div class="modal-card guide-modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-action-icon guide">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+          </div>
+          <div>
+            <h2 id="guideModalTitle" class="modal-title" data-i18n="guideModalTitle">طريقة التحميل والتشغيل بالصور</h2>
+            <p class="modal-subtitle" data-i18n="guideModalSub">دليل سريع ومبسّط لتشغيل أوامر OneTap على أي جهاز ويندوز خلال ثوانٍ.</p>
+          </div>
+        </div>
+        <button type="button" id="guideCloseBtn" class="icon-btn" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="guide-grid">
+          <article class="guide-step-card">
+            <div class="guide-img-box">
+              <img src="assets/guide/step1-select.svg" alt="Step 1" />
+            </div>
+            <div class="guide-step-content">
+              <h3 class="guide-step-title" data-i18n="guide1Title">1. حدّد التطبيقات التي تريدها</h3>
+              <p class="guide-step-desc" data-i18n="guide1Desc">اضغط على بطاقات البرامج التي ترغب بتثبيتها أو تحديثها أو إزالتها، ثم اضغط على الزر المناسب في الشريط السفلي.</p>
+            </div>
+          </article>
+
+          <article class="guide-step-card">
+            <div class="guide-img-box">
+              <img src="assets/guide/step2-copy.svg" alt="Step 2" />
+            </div>
+            <div class="guide-step-content">
+              <h3 class="guide-step-title" data-i18n="guide2Title">2. انسخ الأمر المباشر بضغطة زر</h3>
+              <p class="guide-step-desc" data-i18n="guide2Desc">ستظهر نافذة تحتوي على أمر PowerShell جاهز في سطر واحد؛ اضغط على «نسخ الأمر».</p>
+            </div>
+          </article>
+
+          <article class="guide-step-card">
+            <div class="guide-img-box">
+              <img src="assets/guide/step3-powershell.svg" alt="Step 3" />
+            </div>
+            <div class="guide-step-content">
+              <h3 class="guide-step-title" data-i18n="guide3Title">3. افتح PowerShell كمسؤول</h3>
+              <p class="guide-step-desc" data-i18n="guide3Desc">اضغط على زر ابدأ في ويندوز، اكتب PowerShell، ثم اختر تشغيل كمسؤول (Run as Administrator).</p>
+            </div>
+          </article>
+
+          <article class="guide-step-card">
+            <div class="guide-img-box">
+              <img src="assets/guide/step4-run.svg" alt="Step 4" />
+            </div>
+            <div class="guide-step-content">
+              <h3 class="guide-step-title" data-i18n="guide4Title">4. الصق الأمر واضغط Enter</h3>
+              <p class="guide-step-desc" data-i18n="guide4Desc">اضغط Ctrl + V (أو كليك يمين بالماوس) للصق الأمر داخل النافذة، ثم اضغط Enter وانتظر حتى يكتمل التنفيذ تلقائياً!</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="guideGotItBtn" class="btn-primary-solid" data-i18n="guideGotIt">فهمت، لنبدأ!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Modular Scripts -->
+  <script src="js/apps.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/scriptGenerator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
