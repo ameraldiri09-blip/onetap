@@ -7,7 +7,7 @@
 window.OneTapScriptGenerator = (function () {
   function buildWindowsSingle(app, action, silent) {
     const id = app.id;
-    const sourceFlag = app.source ? ` --source ${app.source}` : "";
+    const sourceFlag = app.source ? ` --source ${app.source}` : " --source winget";
     const silentFlag = silent ? " --silent" : "";
 
     if (action === "install") {
